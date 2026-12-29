@@ -229,12 +229,13 @@ type item struct {
 // shortVersion returns the item's display version, falling back to
 // sparkle:version. Either may sit on the <item> or, as in older Sparkle and
 // WinSparkle feeds, on the <enclosure>; the <item> wins when both are set.
+// Blank values count as unset.
 func (i *item) shortVersion() string {
 	v := cmp.Or(
-		i.SparkleShortVersion,
-		i.Enclosure.SparkleShortVersion,
-		i.SparkleVersion,
-		i.Enclosure.SparkleVersion,
+		strings.TrimSpace(i.SparkleShortVersion),
+		strings.TrimSpace(i.Enclosure.SparkleShortVersion),
+		strings.TrimSpace(i.SparkleVersion),
+		strings.TrimSpace(i.Enclosure.SparkleVersion),
 	)
 	return strings.TrimPrefix(strings.TrimPrefix(v, "v"), "V")
 }
